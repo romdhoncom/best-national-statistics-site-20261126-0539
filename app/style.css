@@ -1,0 +1,159 @@
+/* Statistik Indonesia — design. Deep green and amber on warm paper white,
+   system type throughout (no web fonts, no network requests). */
+
+:root {
+  --green: #0b6e4f;
+  --green-dark: #084d38;
+  --green-soft: #e3f0ea;
+  --amber: #f2a541;
+  --ink: #1c2b26;
+  --muted: #5d6f68;
+  --line: #dfe7e2;
+  --paper: #faf8f3;
+  --card: #ffffff;
+  --red: #c4562f;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+a { color: var(--green); }
+
+header.site {
+  background: var(--green-dark);
+  color: #fff;
+  padding: 18px 0 0;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+.brand { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.brand h1 { margin: 0; font-size: 30px; letter-spacing: -0.5px; }
+.brand h1 .flag {
+  display: inline-block;
+  width: 30px; height: 20px;
+  background: linear-gradient(#e11d2e 50%, #fff 50%);
+  border: 1px solid rgba(255,255,255,.6);
+  vertical-align: -2px;
+  margin-right: 8px;
+}
+.brand p { margin: 0; color: #bfe0d2; font-size: 14px; }
+
+nav.main { display: flex; gap: 4px; margin-top: 16px; flex-wrap: wrap; }
+nav.main a {
+  color: #d8efe3;
+  text-decoration: none;
+  padding: 9px 14px;
+  border-radius: 8px 8px 0 0;
+  font-size: 15px;
+}
+nav.main a:hover { background: rgba(255,255,255,.12); color: #fff; }
+nav.main a.active { background: var(--paper); color: var(--green-dark); font-weight: 700; }
+
+main { padding: 26px 0 40px; }
+
+h2 { font-size: 26px; margin: 4px 0 6px; letter-spacing: -0.3px; }
+.lede { color: var(--muted); max-width: 720px; margin: 0 0 22px; }
+.lede b { color: var(--ink); }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin: 0 0 26px;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+.card .label { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .4px; }
+.card .value { font-size: 30px; font-weight: 800; color: var(--green-dark); margin: 4px 0 2px; letter-spacing: -0.5px; }
+.card .meta { font-size: 13px; color: var(--muted); }
+.card .note { font-size: 13px; margin: 6px 0 0; }
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin: 0 0 26px;
+}
+.panel h3 { margin: 0 0 4px; font-size: 19px; }
+.panel .sub { color: var(--muted); font-size: 13px; margin: 0 0 12px; }
+.panel canvas { width: 100%; display: block; }
+
+.two { display: grid; grid-template-columns: 1.6fr 1fr; gap: 14px; }
+.two .panel { margin-bottom: 0; }
+
+.legend { list-style: none; margin: 10px 0 0; padding: 0; font-size: 14px; }
+.legend li { display: flex; justify-content: space-between; gap: 10px; padding: 5px 0; border-top: 1px solid var(--line); }
+.legend li:first-child { border-top: 0; }
+.legend .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 8px; vertical-align: -1px; }
+.legend b { font-variant-numeric: tabular-nums; }
+
+.controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 0 0 14px; }
+.controls button, .controls input[type="search"] {
+  font: inherit; font-size: 14px;
+  border: 1px solid var(--line); border-radius: 8px;
+  background: #fff; padding: 8px 12px; color: var(--ink);
+}
+.controls button { cursor: pointer; }
+.controls button:hover { border-color: var(--green); }
+.controls button[aria-pressed="true"] { background: var(--green); color: #fff; border-color: var(--green); font-weight: 700; }
+.controls input[type="search"] { min-width: 220px; }
+.controls .hint { font-size: 13px; color: var(--muted); }
+
+table.data { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.data th, table.data td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); }
+table.data th { font-size: 13px; text-transform: uppercase; letter-spacing: .4px; color: var(--muted); }
+table.data td.num, table.data th.num { text-align: right; font-variant-numeric: tabular-nums; }
+table.data tbody tr:hover { background: var(--green-soft); }
+table.data th button { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; text-transform: inherit; letter-spacing: inherit; }
+table.data th button:hover { color: var(--green); }
+
+.detail {
+  background: var(--green-soft);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 14px;
+  margin: 12px 0 0;
+}
+.detail:empty { display: none; }
+
+.source { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+.source b { color: var(--ink); }
+
+ul.sources { list-style: none; padding: 0; margin: 0; }
+ul.sources li { padding: 10px 0; border-top: 1px solid var(--line); }
+ul.sources li:first-child { border-top: 0; }
+ul.sources .name { font-weight: 700; }
+ul.sources .url { color: var(--muted); font-size: 13px; }
+
+footer.site {
+  border-top: 1px solid var(--line);
+  padding: 18px 0 30px;
+  color: var(--muted);
+  font-size: 13px;
+}
+footer.site .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+@media (max-width: 760px) {
+  .brand h1 { font-size: 24px; }
+  .cards { grid-template-columns: 1fr 1fr; }
+  .two { grid-template-columns: 1fr; }
+  nav.main a { padding: 8px 10px; font-size: 14px; }
+  .card .value { font-size: 24px; }
+  h2 { font-size: 22px; }
+  .controls input[type="search"] { min-width: 0; flex: 1; }
+}
